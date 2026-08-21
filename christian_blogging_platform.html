@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FaithVoice — Christian Blogging Platform</title>
+<style>
+:root{
+  --primary:#24543a;
+  --primary2:#2f704d;
+  --gold:#c99a3d;
+  --bg:#f6f7f5;
+  --text:#1f2937;
+  --muted:#6b7280;
+  --white:#fff;
+  --border:#e5e7eb;
+  --danger:#b42318
+}
+*{
+  box-sizing:border-box
+}
+body
+{
+  margin:0;
+  font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;
+  background:var(--bg);
+  color:var(--text)
+}
+button,input,textarea,select
+{
+  font:inherit
+}
+button
+{
+  cursor:pointer;
+  border:0
+}
+.hidden
+{
+  display:none!important
+}
+.nav
+{
+  height:68px;
+  background:#fff;
+  border-bottom:1px solid var(--border);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 5%;position:sticky;
+  top:0;z-index:20
+}
+.logo
+{
+  font-size:21px;
+  font-weight:800;
+  color:var(--primary)
+}
+.logo 
+span
+{
+  color:var(--gold)
+}
+.navlinks
+{
+  display:flex;gap:22px;
+  align-items:center
+}
+.navlinks button
+{
+  background:none;
+  color:#374151
+}
+.btn
+{
+  padding:11px 17px;
+  border-radius:8px;
+  font-weight:700
+}
+.btn-primary
+{
+  background:var(--primary);
+  color:#fff
+}
+.btn-light
+{
+  background:#edf2ee;
+  color:var(--primary)
+}
+.btn-danger
+{
+  background:#fff1f0;
+  color:var(--danger)
+}
+.container
+{
+  max-width:1180px;
+  margin:auto;
+  padding:32px 20px
+}
+.hero
+{
+  background:linear-gradient(135deg,#173b29,#34704d);
+  color:white;
+  padding:68px 8%;
+  border-radius:18px;
+  margin-bottom:30px
+}
+.hero h1{
+  font-size:44px;
+  max-width:720px;
+  margin:0 0 14px
+}
+.hero p{
+  max-width:680px;
+  color:#e5eee8;
+  font-size:18px;
+  line-height:1.7
+}
+.search{
+  display:flex;
+  gap:10px;
+  max-width:650px;
+  margin-top:25px
+}
+.search input{
+  flex:1;padding:14px;
+  border-radius:8px;
+  border:0
+}
+.section-title{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin:28px 0 15px
+}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px
+}
+.card{
+  background:#fff;
+  border:1px solid var(--border);
+  border-radius:13px;padding:20px;
+  box-shadow:0 3px 12px #00000008
+}
+.card h3{
+  margin:8px 0
+}
+.meta{
+  font-size:13px;
+  color:var(--muted)
+}
+.tag{
+  display:inline-block;
+  background:#edf4ee;
+  color:var(--primary);
+  padding:5px 9px;
+  border-radius:20px;
+  font-size:12px;
+  font-weight:700
+}
+.card p{
+  color:#5b6470;
+  line-height:1.6
+}
+.card button{
+  margin-top:8px
+}
+.categories{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap
+}
+.category{
+  padding:9px 14px;
+  border-radius:22px;
+  background:white;
+  border:1px solid var(--border);
+  cursor:pointer
+}
+.modal{
+  position:fixed;
+  inset:0;
+  background:#0008;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+  z-index:50
+}
+.modalbox{
+  background:white;
+  border-radius:15px;
+  width:min(620px,100%);
+  max-height:90vh;
+  overflow:auto;
+  padding:28px
+}
+.modalbox.large{
+  width:min(850px,100%)
+}
+.close{
+  float:right;
+  background:#f3f4f6;
+  border-radius:50%;
+  width:32px;
+  height:32px
+}
+.form-group{
+  margin-bottom:15px
+}
+.form-group label{
+  display:block;
+  font-size:14px;
+  font-weight:700;
+  margin-bottom:7px
+}
+.form-group input,
+.form-group textarea,
+.form-group select{
+  width:100%;
+  padding:12px;
+  border:1px solid #d1d5db;
+  border-radius:8px
+}
+.form-group textarea{
+  min-height:220px;
+  resize:vertical
+}
+.two{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:15px
+}
+.reader{
+  line-height:1.9
+}
+.reader h1{
+  font-size:38px
+}
+.reader 
+.article-content{
+  font-size:17px;
+  color:#374151
+}
+.reader 
+.article-content p{
+  margin:18px 0
+}
+.dashboard{
+  display:grid;
+  grid-template-columns:220px 1fr;
+  gap:20px
+}
+.sidebar{
+  background:#fff;
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:15px;
+  height:max-content
+}.side-btn{
+  display:block;
+  width:100%;
+  padding:11px;
+  text-align:left;
+  background:none;
+  border-radius:7px;
+  margin-bottom:5px
+}
+.side-btn
+.active,
+.side-btn:hover{
+  background:#edf4ee;
+  color:var(--primary);
+  font-weight:700
+}
+.stats{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:12px
+}
+.stat{
+  background:#fff;
+  border:1px solid var(--border);
+  padding:18px;
+  border-radius:10px
+}
+.stat strong{
+  font-size:25px;
+  display:block;
+  margin-top:6px
+}
+.tablewrap{
+  background:#fff;
+  border:1px solid var(--border);
+  border-radius:12px;
+  overflow:auto
+}
+.table{
+  width:100%;
+  border-collapse:collapse
+}
+.table th,
+.table td{
+  padding:13px;
+  border-bottom:1px solid var(--border);
+  text-align:left;
+  font-size:14px
+}
+.status{
+  padding:5px 9px;
+  border-radius:20px;
+  font-size:12px;
+  font-weight:700
+}
+.pending{
+  background:#fff6dd;
+  color:#946200
+}
+.published{
+  background:#e9f7ed;
+  color:#20633a
+}
+.revision{
+  background:#fff0e6;
+  color:#9a4a00
+}
+.rejected{
+  background:#ffeceb;
+  color:#a0271e
+}
+.toast{
+  position:fixed;
+  right:20px;
+  bottom:20px;
+  background:#1f2937;
+  color:white;
+  padding:13px 18px;
+  border-radius:8px;
+  z-index:100;
+  box-shadow:0 6px 20px #0003
+}
+footer{
+  margin-top:50px;
+  background:#173b29;
+  color:#dce8df;
+  padding:35px 5%;
+  text-align:center
+}
+@media(max-width:800px){
+  .grid{grid-template-columns:1fr
+  }
+  .navlinks button:not(
+    .btn){display:none
+    }
+    .hero h1{
+      font-size:34px
+      }
+      .dashboard{
+        grid-template-columns:1fr
+        }
+        .stats{
+          grid-template-columns:1fr 1fr
+        }
+        .two{
+          grid-template-columns:1fr
+          }
+        }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="logo">Faith<span>Voice</span></div>
+  <div class="navlinks">
+    <button onclick="showHome()">Home</button>
+    <button onclick="showArticles()">Articles</button>
+    <button onclick="openWriter()">Become a Writer</button>
+    <button class="btn btn-primary" onclick="openLogin()">Writer Login</button>
+  </div>
+</nav>
+
+<main id="app"></main>
+<div id="modal" class="modal hidden"></div>
+<div id="toast" class="toast hidden"></div>
+
+<footer>
+  <strong>FaithVoice</strong><br>
+  Christian stories, teachings, devotionals and reflections.
+</footer>
+
+<script>
+const articles=[
+ {
+  id:1,
+  title:"Growing Stronger in Faith",
+  category:"Faith",
+  author:"David Okoro",
+  date:"10 Aug 2026",
+  excerpt:"Practical lessons for developing a consistent and meaningful walk with God.",
+  content:["Faith grows through trust, obedience and a willingness to follow God even when the path is not completely clear.","A healthy Christian life is built through prayer, Scripture, fellowship and daily choices that reflect Christ.","Growth is a journey. Give yourself grace while remaining committed to becoming more like Christ."],
+  status:"Published"
+},
+ {
+  id:2,
+  title:"The Power of Consistent Prayer",
+  category:"Prayer",
+  author:"Grace Emmanuel",
+  date:"08 Aug 2026",
+  excerpt:"Why a consistent prayer life matters and practical ways to build one.",
+  content:["Prayer is more than asking for things. It is communion with God and an opportunity to align our hearts with His will.","Start small. Set aside a regular time each day, remove distractions and approach God sincerely."],
+  status:"Published"
+},
+ {
+  id:3,
+  title:"Building a Christ-Centred Family",
+  category:"Family",
+  author:"Michael James",
+  date:"06 Aug 2026",
+  excerpt:"Principles for creating a home where love, faith and service are encouraged.",
+  content:["A Christ-centred family is not a perfect family. It is a family that continually chooses forgiveness, humility, truth and love.","Parents and children can grow together through prayer, Scripture and intentional conversations."],
+  status:"Published"
+}
+];
+
+let submissions=[
+ {
+  id:101,
+  title:"Finding Hope in Difficult Seasons",
+  category:"Christian Living",
+  author:"John Ade",
+  date:"11 Aug 2026",
+  status:"Pending Review",
+  feedback:""
+},
+ {
+  id:102,
+  title:"Lessons from the Book of James",
+  category:"Bible Study",
+  author:"Sarah Paul",
+  date:"10 Aug 2026",
+  status:"Revision Required",
+  feedback:"Please add clearer biblical references and revise the conclusion."
+},
+ {
+  id:103,
+  title:"Walking in Love",
+  category:"Faith",
+  author:"Peter Mark",
+  date:"09 Aug 2026",
+  status:"Published",
+  feedback:""
+}
+];
+
+function layout(content)
+{
+  document.getElementById("app").innerHTML=`<div class="container">${content}</div>`
+}
+function showHome()
+{
+ layout(`
+          <section class="hero">
+            <h1>Read. Reflect. Grow in Faith.</h1>
+            <p>Discover Christian articles, biblical reflections, devotionals, testimonies and practical teachings from writers who want to encourage and strengthen the body of Christ.</p>
+              <div class="search">
+                <input id="homeSearch" placeholder="Search Christian articles..." onkeydown="if(event.key==='Enter')searchArticles()">
+                <button class="btn btn-primary" onclick="searchArticles()">Search</button>
+              </div>
+          </section>
+          <div class="section-title"><h2>Explore Categories</h2></div>
+          <div class="categories">
+            ${["Faith","Prayer","Bible Study","Christian Living","Family","Youth","Devotionals"].map(c=>`<button class="category" onclick="filterCategory('${c}')">${c}</button>`).join("")}
+          </div>
+          <div class="section-title">
+            <h2>Featured Articles</h2><button class="btn btn-light" onclick="showArticles()">View All</button>
+          </div>
+          <div class="grid">${articles.map(articleCard).join("")}</div>
+          <div class="section-title">
+            <h2>Share Your Christian Voice</h2>
+          </div>
+          <div class="card">
+            <h3>Become a Guest Writer</h3>
+            <p>Have a Christian story, teaching or reflection to share? Create a writer account and submit your article for editorial review.</p>
+            <button class="btn btn-primary" onclick="openWriter()">Start Writing</button>
+          </div>`);
+}
+function articleCard(a)
+{
+  return `<article class="card">
+            <span class="tag">${a.category}</span>
+            <h3>${a.title}</h3>
+            <div class="meta">By ${a.author} · ${a.date}</div>
+            <p>${a.excerpt}</p>
+            <button class="btn btn-light" onclick="readArticle(${a.id})">Read Article</button>
+          </article>`
+}
+function showArticles(list=articles,title="Latest Christian Articles")
+{
+  layout(`<div class="section-title">
+            <h2>${title}</h2>
+          </div>
+          <div class="search">
+            <input id="articleSearch" placeholder="Search by title, category or author" oninput="liveSearch()">
+            <button class="btn btn-primary" onclick="searchArticles()">Search</button>
+          </div>
+          <br>
+          <div id="articleGrid" class="grid">${list.map(articleCard).join("")||"<p>No articles found.</p>"}</div>`);
+}
+function liveSearch()
+{
+ const q=document.getElementById("articleSearch").value.toLowerCase();
+ document.getElementById("articleGrid").innerHTML=articles.filter(a=>[a.title,a.category,a.author,a.excerpt].join(" ").toLowerCase().includes(q)).map(articleCard).join("")||"<p>No articles found.</p>";
+}
+function searchArticles(){
+ const input=document.getElementById("homeSearch")||document.getElementById("articleSearch"); const q=(input?.value||"").toLowerCase();
+ showArticles(articles.filter(a=>[a.title,a.category,a.author,a.excerpt].join(" ").toLowerCase().includes(q)),q?`Search results for "${q}"`:"Latest Christian Articles");
+}
+function filterCategory(c){showArticles(articles.filter(a=>a.category===c),`${c} Articles`)}
+function readArticle(id)
+{
+ const a=articles.find(x=>x.id===id);
+ layout(`<button class="btn btn-light" onclick="showArticles()">← Back to Articles</button>
+          <article class="reader" style="max-width:800px;margin:30px auto">
+            <span class="tag">${a.category}</span>
+            <h1>${a.title}</h1>
+            <div class="meta">By ${a.author} · Published ${a.date}</div>
+            <div class="article-content">${a.content.map(p=>`<p>${p}</p>`).join("")}
+              <p>
+                <strong>Bible Reflection:</strong> Take time today to pray over what you have read and consider how you can apply it.
+              </p>
+            </div><hr>
+            <button class="btn btn-light" onclick="toast('Article shared successfully')">Share Article</button>
+          </article>`);
+}
+
+function openWriter()
+{
+ modal(`<h2>Become a Guest Writer</h2>
+          <p class="meta">Create your account to submit Christian articles for review.</p>
+          <form onsubmit="registerWriter(event)">
+            <div class="two">
+              <div class="form-group">
+                <label>Full Name</label>
+                <input id="regName" required>
+              </div>
+              <div class="form-group">
+                <label>Email</label>
+                <input type="email" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Password</label>
+              <input type="password" minlength="6" required>
+            </div>
+            <div class="form-group">
+              <label>Short Bio</label>
+              <textarea style="min-height:100px" required placeholder="Tell readers a little about yourself..."></textarea>
+            </div>
+            <button class="btn btn-primary">Create Writer Account</button>
+          </form>`);
+}
+
+function registerWriter(e)
+{
+  e.preventDefault();closeModal();toast("Account created. Welcome to FaithVoice!");setTimeout(openLogin,700)
+}
+function openLogin()
+{
+ modal(`<h2>Guest Writer Login</h2>
+        <form onsubmit="loginWriter(event)">
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" required value="writer@example.com">
+          </div>
+          <div class="form-group">
+            <label>Password</label>
+            <input type="password" required value="password">
+          </div>
+          <button class="btn btn-primary">Login to Dashboard</button>
+        </form>
+        <p class="meta" style="margin-top:15px">Demo: any valid email/password will open the writer dashboard.</p>`);
+}
+function loginWriter(e)
+{
+  e.preventDefault();closeModal();showWriterDashboard()
+}
+function showWriterDashboard()
+{
+ layout(`<div class="dashboard">
+            <aside class="sidebar">
+              <h3>Writer Portal</h3>
+              <button class="side-btn active" onclick="showWriterDashboard()">Dashboard</button>
+              <button class="side-btn" onclick="showMyArticles()">My Articles</button>
+              <button class="side-btn" onclick="openArticleEditor()">Submit Article</button>
+              <button class="side-btn" onclick="toast('Profile settings opened')">My Profile</button>
+              <button class="side-btn" onclick="showHome()">Logout</button>
+            </aside>
+            <section>
+                <h2>Welcome, Guest Writer</h2><div class="stats">
+                <div class="stat">
+                  Total Articles<strong>3</strong>
+                </div>
+                <div class="stat">
+                  Published<strong>1</strong>
+                </div>
+                <div class="stat">
+                  Pending<strong>1</strong>
+                </div>
+                <div class="stat">
+                  Revision<strong>1</strong>
+                </div>
+              </div>
+              <div class="section-title">
+                <h3>Recent Submissions</h3>
+                <button class="btn btn-primary" onclick="openArticleEditor()">+ Submit Article</button>
+              </div>
+              ${submissionTable()}
+            </section>
+          </div>`);
+}
+function submissionTable()
+{
+  return `<div class="tablewrap">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Article</th>
+                  <th>Category</th>
+                  <th>Status</th>
+                  <th>Date</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${submissions.map(s=>`
+                <tr>
+                  <td>${s.title}</td>
+                  <td>${s.category}</td>
+                  <td><span class="status ${statusClass(s.status)}">${s.status}</span></td>
+                  <td>${s.date}</td>
+                  <td><button class="btn btn-light" onclick="viewSubmission(${s.id})">View</button></td>
+                </tr>
+                `).join("")}
+              </tbody>
+            </table>
+            </div>`
+  }
+function statusClass(s)
+{
+  return s.includes("Pending")?"pending":s.includes("Published")?"published":s.includes("Revision")?"revision":"rejected"
+}
+function showMyArticles()
+{
+  showWriterDashboard()
+}
+function openArticleEditor(existing=null)
+{
+ modal(`<h2>Submit Christian Article</h2>
+          <form onsubmit="submitArticle(event)">
+            <div class="form-group">
+              <label>Article Title</label>
+              <input id="articleTitle" required>
+            </div>
+            <div class="two">
+              <div class="form-group">
+                <label>Category</label>
+                <select id="articleCategory">
+                  <option>Faith</option>
+                  <option>Prayer</option>
+                  <option>Bible Study</option>
+                  <option>Christian Living</option>
+                  <option>Family</option>
+                  <option>Youth</option>
+                  <option>Devotionals</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Featured Image</label>
+                <input type="file" accept="image/*">
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Excerpt</label>
+              <textarea id="articleExcerpt" style="min-height:100px" required></textarea>
+            </div>
+            <div class="form-group">
+              <label>Article Content</label>
+              <textarea id="articleContent" required placeholder="Write your article here..."></textarea>
+            </div>
+            <div class="form-group">
+              <label>Bible References</label>
+              <input placeholder="e.g. James 1:2-4, Romans 8:28">
+            </div>
+            <button type="button" class="btn btn-light" onclick="saveDraft()">Save Draft</button> 
+            <button class="btn btn-primary">Submit for Review</button>
+          </form>`);
+}
+function saveDraft()
+{
+  closeModal();toast("Article saved as draft.")
+}
+function submitArticle(e){
+  e.preventDefault();const title=document.getElementById("articleTitle").value;submissions.unshift({id:Date.now(),title,category:document.getElementById("articleCategory").value,author:"Current Writer",date:"11 Aug 2026",status:"Pending Review",feedback:""});closeModal();toast("Article submitted successfully. Awaiting admin review.");showWriterDashboard()
+}
+function viewSubmission(id)
+{
+ const s=submissions.find(x=>x.id===id);
+ modal(`<h2>${s.title}</h2>
+          <p>
+            <span class="tag">${s.category}</span> 
+            <span class="status ${statusClass(s.status)}">${s.status}</span>
+          </p>
+          <p>
+            <strong>Submitted:</strong> ${s.date}
+          </p>
+          <p>
+            This is the writer's article submission preview. The complete article editor would display here in the production system.
+          </p>
+          ${s.feedback?`
+          <div class="card">
+            <strong>Admin Feedback</strong>
+            <p>${s.feedback}</p>
+          </div>`:""}<br>
+          <button class="btn btn-light" onclick="closeModal()">Close</button>
+          ${s.status==="Revision Required"?` 
+          <button class="btn btn-primary" onclick="closeModal();openArticleEditor()">Edit & Resubmit</button>`:""}`);
+}
+
+function showAdminDashboard()
+{
+ layout(`
+      <div class="dashboard">
+        <aside class="sidebar">
+          <h3>Administration</h3>
+          <button class="side-btn active" onclick="showAdminDashboard()">Dashboard</button>
+          <button class="side-btn" onclick="showAdminSubmissions()">Article Reviews</button>
+          <button class="side-btn" onclick="toast('User management opened')">Users</button>
+          <button class="side-btn" onclick="toast('Category management opened')">Categories</button>
+          <button class="side-btn" onclick="showHome()">Logout</button>
+        </aside>
+        <section>
+          <h2>General Admin Dashboard</h2>
+          <div class="stats">
+            <div class="stat">Users<strong>1,250</strong></div>
+            <div class="stat">Writers<strong>185</strong></div>
+            <div class="stat">Published<strong>${articles.length+1}</strong></div>
+            <div class="stat">Pending<strong>${submissions.filter(s=>s.status==="Pending Review").length}</strong></div>
+          </div>
+          <div class="section-title">
+            <h3>Pending Article Reviews</h3>
+            <button class="btn btn-primary" onclick="showAdminSubmissions()">Review Queue</button>
+          </div>
+          ${adminTable()}
+        </section>
+      </div>`);
+}
+function adminTable()
+{
+  return `
+      <div class="tablewrap">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Article</th>
+              <th>Writer</th>
+              <th>Category</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${submissions.filter(s=>s.status==="Pending Review").map(s=>`
+            <tr>
+              <td>${s.title}</td>
+              <td>${s.author}</td>
+              <td>${s.category}</td>
+              <td><span class="status pending">Pending Review</span></td>
+              <td><button class="btn btn-primary" onclick="reviewArticle(${s.id})">Review</button></td>
+              </tr>`).join("")||"<tr><td colspan='5'>No pending submissions.</td></tr>"}
+            </tbody>
+          </table>
+        </div>`
+}
+function showAdminSubmissions(){showAdminDashboard()}
+function reviewArticle(id)
+{
+ const s=submissions.find(x=>x.id===id);
+ modal(`<h2>Review Article</h2>
+        <p><strong>${s.title}</strong></p>
+        <p class="meta">By ${s.author} · ${s.category} · ${s.date}</p>
+        <div class="card">
+          <p>This review screen represents where the administrator reads the complete submitted article and checks it against the platform's Christian content and editorial standards.</p>
+          <p><strong>Review checklist:</strong></p>
+          <ul>
+            <li>Christian relevance and alignment</li>
+            <li>Accuracy and clarity</li>
+            <li>Originality / copyright compliance</li>
+            <li>Respectful language</li>
+            <li>Quality of biblical references</li>
+          </ul>
+          </div>
+          <div class="form-group">
+            <label>Admin Feedback</label>
+            <textarea id="feedback" style="min-height:110px" placeholder="Optional feedback to the writer..."></textarea>
+          </div>
+          <button class="btn btn-primary" onclick="approveArticle(${id})">Approve & Publish</button> <button class="btn btn-light" onclick="requestRevision(${id})">Request Revision</button> <button class="btn btn-danger" onclick="rejectArticle(${id})">Reject</button>`);
+}
+function approveArticle(id)
+{
+  const s=submissions.find(x=>x.id===id);
+        s.status="Published";
+        articles.push({id:Date.now(),title:s.title,category:s.category,author:s.author,date:"11 Aug 2026",excerpt:"A newly approved Christian article from our Guest Writer community.",content:["This article has been approved by the administrator and is now available to readers."]});closeModal();toast("Article approved and published.");showAdminDashboard()}
+function requestRevision(id){const s=submissions.find(x=>x.id===id);s.status="Revision Required";s.feedback=document.getElementById("feedback").value||"Please revise your article and resubmit it for review.";closeModal();toast("Revision request sent to writer.");showAdminDashboard()}
+function rejectArticle(id){const s=submissions.find(x=>x.id===id);s.status="Rejected";s.feedback=document.getElementById("feedback").value||"This submission does not currently meet our publishing standards.";closeModal();toast("Article rejected.");showAdminDashboard()}
+
+function modal(content){document.getElementById("modal").innerHTML=`<div class="modalbox"><button class="close" onclick="closeModal()">×</button>${content}</div>`;document.getElementById("modal").classList.remove("hidden")}
+function closeModal(){document.getElementById("modal").classList.add("hidden")}
+function toast(msg){const t=document.getElementById("toast");t.textContent=msg;t.classList.remove("hidden");setTimeout(()=>t.classList.add("hidden"),2800)}
+
+showHome();
+</script>
+</body>
+</html>
